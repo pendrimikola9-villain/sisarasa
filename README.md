@@ -1,58 +1,135 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SisaRasa
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Platform web *self-pickup* penyelamatan surplus pangan harian UMKM (toko roti, warung makan, katering, dan kafe) berbasis di **Banjarmasin, Kalimantan Selatan**.
 
-## About Laravel
+SisaRasa membantu mitra UMKM menekan kerugian modal dari stok harian yang belum terjual menjelang jam tutup toko melalui **Dynamic Pricing** otomatis berbatas harga minimum (*floor price*), perlindungan keamanan pangan (**Auto-Lock**), serta integrasi kecerdasan buatan untuk Pembeli, Penjual, dan Admin.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Informasi Kompetisi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Ajang:** IT Competition 2026 — HIMATIF Politeknik Negeri Indramayu
+- **Cabang:** Web Development
+- **Tema:** *Empowering Innovation Through Technology*
+- **Subtema:** Ekonomi dan Kewirausahaan
+- **Nama Tim:** Bismillah Engineer Juara
+- **Pengembang:** Pendri Mikola (Universitas Muhammadiyah Banjarmasin)
+- **Live Demo / Video Demo:** *(isi tautan aktif / YouTube di sini)*
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Fitur Utama
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Publik & Semua Pengguna
+- **Katalog Interaktif & Countdown Live** yang sinkron dengan waktu server (`Asia/Makassar` / WITA).
+- **Dynamic Pricing Otomatis** untuk item bertipe *Harian*:
+  - Sisa > 4 jam: diskon **20%**
+  - Sisa 2–4 jam: diskon **40%**
+  - Sisa < 2 jam (*Flash Rescue*): diskon **60%**
+  - Harga otomatis tertahan pada batas harga minimum (*floor price*) yang ditentukan penjual.
+- **Explainable Pricing** ("Mengapa Harga Ini?") untuk menampilkan alur perhitungan diskon secara transparan.
+- **Auto-Lock Keamanan Pangan:** Item yang melewati batas aman konsumsi (`safe_until`) otomatis berubah status menjadi *Expired* dan tidak dapat diklaim.
+- **Mode Paket Misteri**, **Filter Alergen Aktif** (kacang, gluten, susu, dan lainnya), **Tag Diet** (Halal, Vegetarian, Tidak Pedas), dan **Mode "Tanggal Tua"** (*Budget Cap Combo*).
+- **Fast-Forward Time Simulator** khusus mode demo untuk menguji perubahan diskon dan auto-lock tanpa menunggu berjam-jam.
+- **Dasbor Dampak Sosial & Ekonomi (`/dampak`)** berbasis Chart.js (kg pangan terselamatkan, estimasi CO₂e dicegah, omzet UMKM terjaga, serta sebaran pengguna).
+- **Dukungan Dark Mode & Light Mode.**
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Pembeli
+- Klaim *self-pickup* anti-rebutan (`DB::transaction` + `lockForUpdate()` + `throttle`) dengan **QR Code** dan kode ambil unik **`SR-XXXX`**.
+- Tombol pintas **WhatsApp (`wa.me`)** untuk mengirim kode ambil ke penjual.
+- **Batal Aman 5 Menit** untuk pembatalan cepat tanpa merugikan penjual.
+- **Panduan Simpan & Reheat** pasca-klaim serta opsi **Mode BYOC** (Bawa Wadah Sendiri).
+- **Smart Pantry AI:** Mencatat bahan makanan di rumah, memberikan saran olahan cepat, dan mencocokkannya dengan menu aktif SisaRasa.
+- Riwayat klaim dan pelaporan anomali.
 
-## Agentic Development
+### Penjual (Mitra UMKM)
+- Onboarding profil toko dan manajemen stok (*Harian* / *Tahan Lama*, mode *Diskon* / *Paket Misteri* / *Donasi*).
+- **Quick-Input:** 1-klik kloning stok dari hari sebelumnya.
+- **Checklist Kesegaran 3 Detik** dengan cap waktu verifikasi.
+- **Kalkulator Kerugian Before-After** sebelum stok dipublikasikan.
+- **AI Deskripsi Menu & Copy Promosi WA** siap salin langsung dari form stok.
+- Verifikasi pengambilan via **QR Scanner kamera** maupun input manual kode `SR-XXXX`.
+- Grafik tren penjualan (Chart.js), **No-Show Shield** (skor komitmen COD), serta **AI Evaluasi & Prediksi Porsi**.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### Admin
+- Verifikasi pendaftaran mitra UMKM (Setujui, Nonaktifkan, Edit via Modal, Hapus).
+- Kelola toko dan **AI Analisis Sentimen Ulasan Mitra**.
+- Kelola pengguna dilengkapi fitur **Ban Berdurasi** otomatis.
+- Penanganan laporan anomali dan **AI Ringkasan Eksekutif Lintas Toko**.
 
+---
+
+## Teknologi & Pustaka
+
+- **Backend:** Laravel (PHP 8.4), arsitektur MVC & Service Layer (`DiscountService`, `GeminiService`)
+- **Frontend:** Blade Templating, Tailwind CSS (Responsive & Dark Mode)
+- **Database:** MySQL
+- **Visualisasi Data:** Chart.js
+- **AI Integration:** Google Gemini API (`gemini-2.0-flash`) dengan *fallback* lokal otomatis
+
+---
+
+## Instalasi Lokal
+
+### 1. Clone Repositori
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone [https://github.com/pendrimikola9-villain/sisarasa.git](https://github.com/pendrimikola9-villain/sisarasa.git)
+cd sisarasa
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Pasang Dependensi
+```bash
+composer install
+```
 
-## Contributing
+### 3. Konfigurasi Environment
+Salin file `.env.example` menjadi `.env`, lalu buat *application key*:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Sesuaikan konfigurasi database MySQL dan variabel berikut di `.env`:
+```env
+APP_URL=[http://127.0.0.1:8000](http://127.0.0.1:8000)
 
-## Code of Conduct
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sisarasa
+DB_USERNAME=root
+DB_PASSWORD=
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.0-flash
+```
+> **Catatan:** `GEMINI_API_KEY` bersifat opsional. Apabila dikosongkan atau kuota API habis, seluruh fitur AI tetap berjalan normal menggunakan *fallback* lokal otomatis.
 
-## Security Vulnerabilities
+### 4. Migrasi Database & Data Awal (Seeder)
+Pastikan database `sisarasa` sudah dibuat di MySQL/phpMyAdmin, lalu jalankan:
+```bash
+php artisan migrate --seed
+php artisan storage:link
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 5. Bersihkan Cache & Jalankan Server
+```bash
+php artisan config:clear
+php artisan serve
+```
 
-## License
+Buka aplikasi melalui browser di `http://127.0.0.1:8000`.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Catatan Keamanan & Pengujian
+
+- Pastikan selalu mengakses aplikasi melalui host yang konsisten sesuai `APP_URL` (`http://127.0.0.1:8000`) agar *session cookie* login tidak terpisah antara `localhost` dan `127.0.0.1`.
+- Jangan pernah mengunggah file `.env` atau API key ke repositori publik.
+- Seluruh angka pada halaman `/dampak` di lingkungan lokal bersumber dari data pengujian (*seed data*) berbasis konteks UMKM Banjarmasin.
+
+---
+
+## Lisensi
+
+Dikembangkan untuk keperluan **IT Competition 2026**.
